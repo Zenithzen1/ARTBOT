@@ -1,0 +1,60 @@
+; ArtBot Demo — "HI" text (simple block letters)
+; ~160mm wide, starts at (100, 100)
+G21
+G90
+M5
+G4 P0.150
+
+; === Letter H ===
+; Left vertical
+G0 X100 Y100 F5000
+M3 S90
+G4 P0.150
+G1 X100 Y200 F3000
+M5
+G4 P0.150
+
+; Horizontal bar
+G0 X100 Y150 F5000
+M3 S90
+G4 P0.150
+G1 X150 Y150 F3000
+M5
+G4 P0.150
+
+; Right vertical
+G0 X150 Y100 F5000
+M3 S90
+G4 P0.150
+G1 X150 Y200 F3000
+M5
+G4 P0.150
+
+; === Letter I ===
+; Top bar
+G0 X180 Y100 F5000
+M3 S90
+G4 P0.150
+G1 X230 Y100 F3000
+M5
+G4 P0.150
+
+; Vertical
+G0 X205 Y100 F5000
+M3 S90
+G4 P0.150
+G1 X205 Y200 F3000
+M5
+G4 P0.150
+
+; Bottom bar
+G0 X180 Y200 F5000
+M3 S90
+G4 P0.150
+G1 X230 Y200 F3000
+M5
+G4 P0.150
+
+; Return home
+G0 X0 Y0 F5000
+M2

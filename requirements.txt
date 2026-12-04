@@ -1,0 +1,9 @@
+opencv-contrib-python>=4.8.0   # cv2.ximgproc: rolling-guidance filter, L0 smoothing, FastLineDetector (photo engines)
+numpy>=1.24.0
+scipy>=1.10.0
+scikit-image>=0.21.0
+pillow>=9.0                    # EXIF orientation when loading images
+matplotlib>=3.7.0
+pyyaml>=6.0
+pyserial>=3.5
+pytest>=7.0

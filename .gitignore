@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+venv/
+.venv/
+
+# Output
+output/
+
+# G-code (allow demo files in firmware/gcode/)
+*.gcode
+!firmware/gcode/*.gcode
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Test cache
+.pytest_cache/
+
+# evaluation runs (scripts/evaluate.py)
+eval_runs/

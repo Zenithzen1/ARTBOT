@@ -1,0 +1,58 @@
+machine:
+  frame_width_mm: 1800       # outer frame (reference only; not read by the code)
+  frame_height_mm: 1200      # (reference only)
+  buffer_mm: 50
+  work_area_width_mm: 1700
+  work_area_height_mm: 1100
+  origin: top-left
+motion:                    # keep in sync with firmware/ArtBot/ArtBot.ino
+  draw_feed_rate: 3000       # mm/min while the pen is down
+  rapid_feed_rate: 5000      # mm/min pen-up travel (firmware MAX_FEED_MM_MIN)
+  accel_x_mm_s2: 200         # X_ACCEL_MM_S2
+  accel_y_mm_s2: 100         # Y_ACCEL_MM_S2
+  start_speed_mm_s: 8        # START_SPEED_MM_S
+  junction_deviation_mm: 0.0 # 0 = firmware JUNCTION_LOOKAHEAD 0 (stop at every corner, as built);
+                             # 0.05 = JUNCTION_LOOKAHEAD 1 - set both only after testing on the machine
+  max_junction_speed_mm_s: 20.0  # MAX_JUNCTION_MM_S (corner speed cap)
+  steps_per_mm: 80.0         # STEPS_PER_MM (reference only; not read by the code)
+pen:
+  down_command: M3 S90       # S is ignored by the firmware: the angle is PEN_DOWN_ANGLE in ArtBot.ino
+  up_command: M5
+  settle_time_ms: 150
+processing:                # see docs/pipeline.md for the tuning order
+  # --- general -----------------------------------------------------
+  denoise: auto              # auto | always | off: non-local means before routing, when the image is grainy...
+  denoise_min_noise: 1.5     # ...from this grain level (report: diagnostics.denoise.noise; clean renders <= 1)
+  mode: auto                 # auto | photo | graphic (auto = palette classifier)
+  marker_mm: 1.0             # marker line width (1 mm fine-point); every detail size in the engines scales
+                             # with it (reference: 2 mm), and strokes it would draw twice are dropped
+  dedupe_overlap: 0.5        # ...when more than this share of a stroke lies on existing ink
+  graphic_ink_budget_m: 55   # max pen-down length for logos/seals; best strokes kept first
+  photo_ink_budget_m: 90     # ...for photos (more ink = more detail); --budget-m overrides both
+  max_minutes: 30            # estimated plot time cap; lowest-ranked strokes dropped to fit
+  draw_scale: 1.0            # share of the usable board the drawing fills (centred), 0-1
+  shrink_to_fit: lineart     # lineart | always | never: draw smaller instead of dropping strokes
+  simplify_mm: 0.5           # Douglas-Peucker tolerance on the board (half the marker: invisible; every
+                             # vertex is a near-stop in the firmware, so fewer vertices plot faster)
+  loop_overlap_mm: 1.5       # closed loops re-draw this much past their start (hides the seam)
+  two_opt_passes: 2          # travel-order improvement passes
+  join_strokes: true         # draw consecutive strokes as one when the connector would not show...
+  join_max_mm: 10.0          # ...it is at most this long...
+  join_visible_mm: 0.5       # ...and adds at most this much ink off the lines already drawn
+  # --- graphic (logos, seals, flat artwork) ------------------------
+  graphic_thin_mm: 2.5       # ink narrower than this is drawn once down its middle (2.5 x marker_mm)
+  graphic_min_stroke_mm: 3.0 # shorter strokes are dropped (3 x marker_mm)
+  # --- photo -------------------------------------------------------
+  photo_method: ridges       # ridges (line + edge + detail-edge detectors) | structure (L0 + Canny engine)
+  photo_line_detector: steger # steger (centre-line test, wide bright bars outlined) | kernel (previous)
+  photo_regions: true        # region rules: texture ceiling, portrait faces (false = one rule everywhere)
+  # --- tone (hatching for light and dark; see artbot/image_processing/tone.py) ---
+  tone: all                  # off | photo | all: which branches get a tone layer (graphics: fills only,
+                             # never line art)
+  tone_spacing_mm: 4.0       # hatch line spacing at the richest setting (1 layer inks marker/spacing of the board)
+  tone_levels: [0.40, 0.58, 0.76]    # darkness (0 white .. 1 black) where each hatch layer starts
+  tone_angles_deg: [135, 45, 0]      # one angle per layer (135 = "/" on the board)
+  tone_zigzag: true          # join neighbouring hatch lines inside a tone patch (far fewer pen lifts)
+  tone_share: 0.4            # when the outlines alone would fill max_minutes, this share is kept for tone;
+                             # tone then widens its spacing and drops its lightest layers until it fits
+  photo_min_stroke_mm: 6.0   # shorter strokes are dropped (6 x marker_mm; the engines also scale length with texture)
