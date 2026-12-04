@@ -182,3 +182,5 @@ It also checks the G-code safety rules, the sender (run against a software model
 ## Author
 
 Aditya Rajan Sharma, B.Tech Computer Science and Engineering, IIT Delhi – Abu Dhabi ([github.com/Zenithzen1](https://github.com/Zenithzen1)).
+
+Built under the Aerospace and Robotics Club (ARC), IIT Delhi – Abu Dhabi.
